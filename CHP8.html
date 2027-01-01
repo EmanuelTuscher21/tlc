@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080d">
+  <title>Chapter 8 — The Last Consequence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #09080d;
+      --text: #f3edf8;
+      --muted: #b7aabd;
+      --violet: #c5a0ed;
+      --gold: #c4a675;
+      --line: rgba(207,183,238,.25);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      margin: 0;
+      padding: 38px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      color: var(--text);
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 35%, rgba(93,56,126,.25), transparent 55%),
+        radial-gradient(ellipse at 15% 85%, rgba(64,39,88,.16), transparent 42%),
+        #09080d;
+    }
+    .page {
+      width: min(100%, 980px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+      animation: appear .9s ease both;
+    }
+    .art-frame {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+      border: 1px solid var(--line);
+      background: rgba(20,15,27,.7);
+      box-shadow: 0 24px 90px rgba(0,0,0,.5), 0 0 55px rgba(116,75,157,.12);
+    }
+    .chapter-art {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+    }
+    .navigation {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      width: 100%;
+    }
+    .nav-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      min-width: 230px;
+      padding: 14px 24px;
+      border: 1px solid rgba(197,160,237,.56);
+      background: rgba(24,18,33,.88);
+      color: var(--text);
+      text-decoration: none;
+      text-align: center;
+      font: 600 11px/1.4 "Cinzel", serif;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      transition: transform .22s ease, border-color .22s ease, background .22s ease, box-shadow .22s ease;
+    }
+    .nav-button.primary {
+      background: linear-gradient(135deg, #8055a8, #4d306c);
+      border-color: #b58add;
+    }
+    .nav-button:hover {
+      transform: translateY(-3px);
+      border-color: var(--violet);
+      background-color: rgba(91,58,119,.48);
+      box-shadow: 0 10px 30px rgba(94,57,132,.25);
+    }
+    .nav-button.primary:hover {
+      background: linear-gradient(135deg, #986bc2, #624080);
+    }
+    .nav-button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 560px) {
+      body { padding: 22px 14px; }
+      .page { gap: 22px; }
+      .art-frame { padding: 6px; }
+      .chapter-art { max-height: 68vh; }
+      .navigation { flex-direction: column; }
+      .nav-button { width: min(100%, 340px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="art-frame">
+      <img class="chapter-art" src="C8.png" alt="Chapter 8 artwork">
+    </div>
+    <nav class="navigation" aria-label="Chapter navigation">
+      <a class="nav-button" href="CHP7.html">← Previous Chapter</a>
+      <a class="nav-button primary" href="index.html">Back to Homepage</a>
+    </nav>
+  </main>
+</body>
+</html>
