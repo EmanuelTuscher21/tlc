@@ -1,452 +1,162 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>TLC - Chapter 5</title> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Google Fonts for modern fantasy / sci-fi styling -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <title>The Spiral out of dark Materia | The Last Consequence</title>
 
-    <style>
-        body {
-            text-align: center;
-            color: #f2f2f2;
-            margin-top: 100px; 
-            margin-bottom: 100px;
-            padding-left: 20px;
-            padding-right: 20px;
-            overflow-x: hidden;
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-            /* Background set to C5.png */
-            background-image: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('C5.png');
-            background-repeat: no-repeat;
-            background-position: center center;
-            background-size: cover;
-            background-attachment: fixed;
-            background-color: #121212;
-
-            font-family: 'Inter', sans-serif;
-        }
-
-        .content-wrapper {
-            max-width: 800px;
-            margin: 0 auto;
-            animation: fadeIn 1.2s ease-out forwards;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-15px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 48px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            text-shadow: 0 0 15px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255, 255, 255, 0.2);
-        }
-
-        h2 {
-            font-family: 'Cinzel', serif;
-            font-size: 24px;
-            letter-spacing: 1.5px;
-            color: #d1d1d1;
-            margin-bottom: 50px;
-            text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
-        }
-
-        p {
-            font-size: 19px;
-            line-height: 1.8;
-            letter-spacing: 0.5px;
-            color: #e0e0e0;
-            margin-bottom: 28px;
-            text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
-            text-align: left;
-        }
-
-        .heart-container {
-            margin-top: 40px;
-            margin-bottom: 20px;
-        }
-
-        .heart-btn {
-            background: rgba(0, 0, 0, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            border-radius: 50px;
-            padding: 10px 24px;
-            font-size: 20px;
-            cursor: pointer;
-            color: #ffffff;
-            font-family: 'Cinzel', serif;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
-            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
-            user-select: none;
-            min-width: 170px;
-        }
-
-        .heart-btn:disabled {
-            opacity: 0.7;
-            cursor: wait;
-        }
-
-        .heart-icon {
-            font-size: 26px;
-            display: inline-block;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .like-count {
-            font-size: 18px;
-            font-weight: 600;
-            color: #d1d1d1;
-            margin-left: 2px;
-        }
-
-        .heart-btn:hover:not(:disabled) {
-            transform: scale(1.08);
-            border-color: #ffffff;
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
-        }
-
-        .heart-btn.liked {
-            border-color: #ff4d4d;
-            background: rgba(255, 77, 77, 0.2);
-            box-shadow: 0 0 15px rgba(255, 77, 77, 0.5);
-        }
-
-        .heart-btn.liked .heart-icon {
-            transform: scale(1.2);
-        }
-
-        .heart-btn:active:not(:disabled) .heart-icon {
-            transform: scale(1.4);
-        }
-
-        .navigation {
-            margin-top: 30px;
-        }
-
-        .nav-btn {
-            display: inline-block;
-            font-family: 'Cinzel', serif;
-            font-size: 20px;
-            letter-spacing: 1.5px;
-            color: #ffffff;
-            text-decoration: none;
-            border: 1px solid #ffffff;
-            padding: 12px 28px;
-            border-radius: 4px;
-            text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
-            margin-bottom: 16px;
-            min-width: 240px;
-            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-            transform: scale(1);
-        }
-
-        .nav-btn:hover {
-            color: #ffffff;
-            border-color: #ffffff;
-            transform: scale(1.08);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
-        }
-
-        .next-btn {
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-
-        @media (max-width: 768px) {
-            body {
-                margin-top: 50px;
-                background-attachment: scroll;
-            }
-
-            h1 {
-                font-size: 30px;
-                letter-spacing: 1px;
-            }
-
-            h2 {
-                font-size: 18px;
-                letter-spacing: 1px;
-                margin-bottom: 30px;
-            }
-
-            p {
-                font-size: 16px;
-                line-height: 1.6;
-            }
-
-            .nav-btn {
-                font-size: 16px;
-                padding: 10px 20px;
-                min-width: 200px;
-            }
-
-            .heart-btn {
-                font-size: 18px;
-                padding: 8px 20px;
-            }
-
-            .heart-icon {
-                font-size: 24px;
-            }
-        }
-    </style>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      position: relative;
+      margin: 0;
+      min-height: 100vh;
+      color: #f4efff;
+      font-family: Inter, sans-serif;
+      background-color: #090711;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(rgba(7, 6, 13, 0.52), rgba(7, 6, 13, 0.68)),
+        url("C5.png") center center / cover no-repeat;
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at center, transparent 52%, rgba(5, 4, 10, 0.72) 100%),
+        linear-gradient(to bottom, rgba(5, 4, 10, 0.65), transparent 14%, transparent 86%, rgba(5, 4, 10, 0.78));
+      pointer-events: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      width: min(1100px, calc(100% - 40px));
+      margin: auto;
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand { font-family: Cinzel, serif; font-size: 15px; font-weight: 600; letter-spacing: 2px; }
+    .brand span { color: #b58aff; }
+    .home-link { color: #b9afc9; font-size: 12px; letter-spacing: 1px; }
+    .home-link:hover { color: #e5c58b; }
+    main { width: min(850px, calc(100% - 36px)); margin: auto; padding: 55px 0 90px; }
+    .chapter-header { text-align: center; margin-bottom: 48px; }
+    .eyebrow { color: #e5c58b; font-size: 11px; font-weight: 700; letter-spacing: 5px; text-transform: uppercase; }
+    h1 {
+      font-family: Cinzel, Georgia, serif;
+      font-size: clamp(34px, 6.2vw, 58px);
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin: 18px 0 12px;
+    }
+    .subtitle { color: #b9afc9; font-size: 14px; letter-spacing: 2px; }
+    .divider { width: 90px; height: 2px; margin: 25px auto 0; background: linear-gradient(90deg, transparent, #b58aff, transparent); }
+    .chapter-content {
+      position: relative;
+      padding: clamp(24px, 5vw, 52px);
+      border: 1px solid rgba(196, 166, 255, 0.24);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(12, 10, 22, 0.68) 0%, rgba(10, 8, 19, 0.76) 50%, rgba(12, 10, 22, 0.72) 100%);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 45px rgba(181, 138, 255, 0.08);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .chapter-content p {
+      color: #f0eaf8;
+      font-size: 16px;
+      line-height: 2;
+      margin: 0 0 30px;
+      text-align: left;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+    .chapter-content p:last-child { margin-bottom: 0; }
+    .chapter-content p::first-letter { font-family: Cinzel, Georgia, serif; }
+    .navigation { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 13px 23px;
+      border: 1px solid rgba(181, 138, 255, 0.55);
+      border-radius: 7px;
+      background: rgba(112, 69, 166, 0.18);
+      color: #f4efff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .2s ease;
+    }
+    .btn:hover { background: rgba(145, 99, 205, 0.34); border-color: #b58aff; transform: translateY(-2px); }
+    .btn.primary { color: #17101f; background: linear-gradient(135deg, #d5b5ff, #a879e9); border-color: transparent; }
+    .btn.primary:hover { background: linear-gradient(135deg, #e5d2ff, #bd98f4); }
+    footer { text-align: center; padding: 25px; color: #d0c4df; font-size: 12px; border-top: 1px solid rgba(190, 157, 255, 0.12); }
+    @media (max-width: 900px) {
+      body::before { background-position: center top; background-size: cover; }
+      main { width: min(850px, calc(100% - 28px)); }
+      .chapter-content { border-radius: 14px; }
+    }
+    @media (max-width: 600px) {
+      main { padding-top: 35px; }
+      .chapter-content p { font-size: 15px; line-height: 1.9; margin-bottom: 24px; }
+      .topbar { width: calc(100% - 30px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
 </head>
-
 <body>
+  <header class="topbar">
+    <a class="brand" href="index.html">THE LAST <span>CONSEQUENCE</span></a>
+    <a class="home-link" href="index.html">← BACK TO HOME</a>
+  </header>
 
-    <div class="content-wrapper">
+  <main>
+    <section class="chapter-header">
+      <div class="eyebrow">The Last Consequence</div>
+      <h1>The Spiral out of dark Materia</h1>
+      <div class="subtitle">CHAPTER 5</div>
+      <div class="divider"></div>
+    </section>
 
-        <h1>The Last Consequence: Birth of the Dark Spiral</h1>
-        <h2>Chapter 5: The Spiral Made Out of Dark Materia</h2>
+    <article class="chapter-content">
+      <p>There’s hypothesis that the big bang created our universe but the question is what created the big bang or what created the multiverse or even beyond that. What or who created all of it, there’s no real answer but what if it all was created by itself. If it all created itself then that means there was no real start or maybe even it happened before time existed. Nothing can be proven but one thing is clear darkness has always been a part of the multiverse and somehow it happened creating a spiral, the spiral of dark Materia.  Assembled from manipulated matter the size of galaxies combined, far away from our planet earth. The spiral’s colour was darker than any other in existence, bright edges formed around the dark Materia that couldn’t make the spiral brighter. Inside of the core was a core in constant movement, changing its behaviour every second passing. As time had gone by it got larger and started apart, it seemed something was imprisoned or created during billions of years before the humans had existed. The core breached falling fading into trillions of pieces, in this process was one live created out of the dark matter. This was the birth of one the most powerful creatures, the Crexemtm or the full name in latin Creatura exitii et mortis totius materiae meaning the creature of destruction and death of all matter. This slimy texture inside of the core formed a very small creature compared to the whole core slightly taller than the average human. The creature had no real limbs it just flew through space without really moving. Until it came near to one of the first developed planets named Earth 121, the creature broke through the atmosphere landing on the planet safely. The planet had lot nature, plants of orange and blue, buildings as modern as ours. The Inhabitants didn’t quite assemble us humans but only had a few distinct differences, they had 4 sharp eyes with orange pupils and they stood approximately 7 feet tall, they generally had a more advanced body than us humans.</p>
 
-        <p>
-            There is a hypothesis that the Big Bang created our universe, but the question remains: what created the Big Bang, what created the multiverse, or even beyond that? What or who created all of it? There is no real answer, but what if it was all created by itself? If it created itself, that means there was no true beginning, or perhaps it occurred before time even existed. Nothing can be proven, but one thing is clear: darkness has always been a part of the multiverse, and somehow, it formed a spiral—the spiral of dark Materia.
-        </p>
+      <p>The Crexemtm was moving on the soil, heading towards the nearest town of the inhabitants.  It absorbed small parts of the leaving a dark stain on the soil. As it reached the town it stopped as one of the younger inhabitants looked at the creature, curious and not fearing anything the youngling leaned down reaching his hand to the creature. It was attracted by the human smell and flesh; it stretched its little tentacles to the hand. When it and the youngling came in touch, the creature sticked to hand slowly melting the youngling’s hand. He was terrified by the action of this creature, struggling to remove his hand out of this blob. It pulled the youngling more and more to itself, he screamed as loud as possible bringing awareness of the creature. As one of the older inhabitants came he pulled his arm out of this creature, tearing parts of the arm of. The creature had melted half of his arm, leaving the youngling in fear, while it was just digesting the arm it started bubbling.</p>
 
-        <p>
-            Assembled from manipulated matter the size of entire galaxies combined, far away from Earth, the spiral's color was darker than anything else in existence. Bright edges formed around the dark Materia, though they could not make the spiral any brighter. At its core was an entity in constant motion, shifting its behavior with every passing second. As time went on, it expanded and began to split apart; something had been imprisoned or created over billions of years before humanity ever existed.
-        </p>
+      <p>Other inhabitants formed a circle around the creature, taking the youngling to the back and the elder took a spear and penetrated it with full force; it stopped bubbling but raised its body. It started reforming itself, shapeshifting into something. It copied the body elder in front of him, grabbing the handle of the spear with its hand. The creature broke and absorbed the spear, the elder shock in fear slowly taking some steps backwards. It was unharmed and stared at the inhabitants as one said in pride: Stay away you creature or we will have to defeat you by any means’’. It didn’t react and stood there swaying his head then it took one step forward to the elder. The elder swung his fist right to the creature face; his fist went through his head but was stuck halfway through. He forcefully released his arm from the blob, it arms showed severe wounds bleeding on his arm. The creature tilted its hand and cut of the elder’s head in an instant. The head landed on the soil; blood flowed through staining the soil around the other inhabitants. Even though they were even more scared of it now, they decided to attack. It failed miserable, pieces of them were laying on the soil. The creature didn’t stop killing, killing and absorbing every inhabitant till there were no left this took it millions of years destroying the planet in the process. A planet which lived in peace and harmony, no wars, a planet with no hate to each other had been destroyed but completely. The planet was falling apart by itself, no one could inhabit it anymore. The creature stood there on one the parts of the planet which wasn’t fully destroyed. On this crushed planet it was lifting its new arms up transferring the absorbed energy to the spiral made out of dark Materia, the creature was just an assistant of the spiral trying to take all matter and energy to grow in size.</p>
 
-        <p>
-            The core breached, falling and shattering into trillions of pieces. Through this process, a single life form was born from the dark matter—the birth of one of the most powerful creatures in existence: the <em>Crexemtm</em>, or its full Latin name, <em>Creatura exitii et mortis totius materiae</em>, meaning the Creature of Destruction and Death of All Matter.
-        </p>
+      <p>This was story of how evil was born, which was told by James or how he calls himself, Crimson Riot’’. I had enough information now about it all started and I had to stop this, I didn’t think I was the last hope but still told myself to keep going. The quote, the day I die, Evil falls’’ which I kept telling myself till the end…</p>
+    </article>
 
-        <p>
-            The slimy mass inside the core formed a small creature compared to the immense core itself, standing only slightly taller than an average human. The creature lacked defined limbs and drifted through space without physical movement until it approached one of the earliest developed worlds: Earth 121. The creature breached the atmosphere and landed safely on the surface.
-        </p>
+    <nav class="navigation" aria-label="Chapter navigation">
+      <a class="btn" href="CHP4.html">← Previous Chapter</a>
+      <a class="btn primary" href="index.html">Homepage</a>
+      <a class="btn" href="CHP6.html">Next Chapter →</a>
+    </nav>
+  </main>
 
-        <p>
-            The planet flourished with nature—plants of vibrant orange and blue—alongside architecture as modern as our own. Its inhabitants did not quite resemble humans, bearing a few distinct differences: they possessed four sharp eyes with orange pupils, stood approximately seven feet tall, and had a far more advanced physiology.
-        </p>
-
-        <p>
-            The Crexemtm glided across the soil toward the nearest city, absorbing small amounts of earth as it moved and leaving behind a dark, stained trail. Upon reaching the edge of town, it halted. A young inhabitant noticed the creature and, driven by curiosity rather than fear, leaned down and extended a hand toward it.
-        </p>
-
-        <p>
-            Drawn to the scent and flesh, the creature extended small tentacles toward the hand. As soon as they touched, the creature latched onto the child, slowly melting his hand. Terrified, the youngling struggled to pull his arm free from the blob, but the entity pulled him closer. His screams echoed across the town, drawing immediate attention.
-        </p>
-
-        <p>
-            An elder inhabitant rushed forward and forcefully pulled the boy away, tearing off parts of his arm in the process. Half of the youngling's arm had already been dissolved, leaving him trembling in terror. As the creature digested the flesh, it began to bubble.
-        </p>
-
-        <p>
-            Other inhabitants formed a protective circle around the creature while carrying the injured child away. The elder seized a spear and impaled the entity with full force. It stopped bubbling, raised its mass, and began to reform—shapeshifting right before their eyes.
-        </p>
-
-        <p>
-            It replicated the form of the elder standing before it and grabbed the spear's shaft. The creature broke and absorbed the spear effortlessly. The elder stepped back in sheer shock and terror. The entity remained completely unharmed, staring at the gathered crowd as one inhabitant shouted with pride, "Stay away, creature, or we will defeat you by any means!"
-        </p>
-
-        <p>
-            It did not respond, standing motionless while swaying its head, before taking a single step toward the elder. The elder swung a powerful fist at the creature's face; his arm passed right through its head, becoming trapped halfway inside the thick mass. When he violently tore his arm free, it was severely wounded and bleeding heavily. The creature tilted its hand and severed the elder's head in an instant.
-        </p>
-
-        <p>
-            The head hit the soil as blood pooled around the feet of the onlookers. Though paralyzed with fear, the remaining inhabitants launched a desperate attack. They failed miserably.
-        </p>
-
-        <p>
-            The creature slaughtered and absorbed every single inhabitant until none remained. Over millions of years, it systematically destroyed the entire planet in the same manner. A world that had once lived in peace and harmony—devoid of war and hatred—was completely erased. The planet itself fractured, falling apart into uninhabitable ruins.
-        </p>
-
-        <p>
-            Standing upon one of the surviving planetary fragments, the creature raised its newly acquired arms into the void, transferring its absorbed energy back to the spiral of dark Materia. The creature was merely an agent of the spiral, driven to consume all matter and energy to feed its growth.
-        </p>
-
-        <p>
-            This was the story of how evil was born, as told by James—or as he calls himself, "Crimson Riot." I now understood how it all began, and I knew I had to stop it. I didn't think of myself as the last hope, but I swore to keep fighting regardless.
-        </p>
-
-        <p>
-            The quote I kept repeating to myself until the very end: <em>"The day I die, evil falls."</em>
-        </p>
-
-        <!-- Interactive Heart Button -->
-        <div class="heart-container">
-            <button class="heart-btn" id="likeBtn" disabled>
-                <span class="heart-icon" id="heartIcon">🤍</span> 
-                <span>Like</span>
-                <span class="like-count" id="likeCount">(0)</span>
-            </button>
-        </div>
-
-        <!-- Navigation Section -->
-        <div class="navigation">
-            <a href="CHP6.html" class="nav-btn next-btn">Read Chapter 6 &#8594;</a>
-            <br>
-            <a href="CHP4.html" class="nav-btn">&#8592; Previous Chapter</a>
-            <br>
-            <a href="index.html" class="nav-btn">Back to Homepage</a>
-        </div>
-
-    </div>
-
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // Firebase configuration fallback
-        const defaultConfig = {
-            apiKey: "AIzaSyDemoKeyFallbackOnly12345",
-            authDomain: "tlc-story.firebaseapp.com",
-            projectId: "tlc-story",
-            storageBucket: "tlc-story.appspot.com",
-            messagingSenderId: "123456789",
-            appId: "1:123456789:web:abcdef123456"
-        };
-
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : defaultConfig;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'tlc-story-app';
-
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-
-        // Set Chapter ID specifically for Chapter 5
-        const chapterId = 'chapter_5';
-        const storageKey = `tlc_${chapterId}_liked`;
-
-        const btn = document.getElementById('likeBtn');
-        const icon = document.getElementById('heartIcon');
-        const countSpan = document.getElementById('likeCount');
-
-        let isLiked = localStorage.getItem(storageKey) === 'true';
-        let currentUserId = null;
-        let isProcessing = false;
-
-        // Render local state immediately while authenticating
-        updateUI(0);
-
-        // Authenticate user anonymously
-        async function initAuth() {
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-            } catch (err) {
-                console.warn('Auth error, falling back to local toggle mode:', err);
-                enableLocalFallback();
-            }
-        }
-
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                currentUserId = user.uid;
-                btn.disabled = false;
-                listenToLikes();
-            }
-        });
-
-        // Listen for real-time total likes across all users
-        function listenToLikes() {
-            const likesCollectionRef = collection(db, 'artifacts', appId, 'public', 'data', `${chapterId}_likes`);
-
-            onSnapshot(likesCollectionRef, (snapshot) => {
-                const totalLikes = snapshot.size;
-                
-                // If user's document exists in snapshot, sync state
-                if (currentUserId) {
-                    const userDocExists = snapshot.docs.some(doc => doc.id === currentUserId);
-                    if (userDocExists) {
-                        isLiked = true;
-                        localStorage.setItem(storageKey, 'true');
-                    }
-                }
-                
-                updateUI(totalLikes);
-            }, (error) => {
-                console.error("Error fetching likes:", error);
-                enableLocalFallback();
-            });
-        }
-
-        // Toggle like status persistently
-        async function toggleLike() {
-            if (isProcessing) return;
-            isProcessing = true;
-
-            // Optimistic UI update
-            const oldIsLiked = isLiked;
-            isLiked = !isLiked;
-
-            if (isLiked) {
-                localStorage.setItem(storageKey, 'true');
-            } else {
-                localStorage.removeItem(storageKey);
-            }
-
-            let currentCount = parseInt(countSpan.textContent.replace(/\D/g, '')) || 0;
-            let optimisticCount = isLiked ? currentCount + 1 : Math.max(0, currentCount - 1);
-            updateUI(optimisticCount);
-
-            if (currentUserId && db) {
-                const userLikeDoc = doc(db, 'artifacts', appId, 'public', 'data', `${chapterId}_likes`, currentUserId);
-                try {
-                    if (isLiked) {
-                        await setDoc(userLikeDoc, { likedAt: new Date().toISOString() });
-                    } else {
-                        await deleteDoc(userLikeDoc);
-                    }
-                } catch (err) {
-                    console.error("Failed to update database like state:", err);
-                    // Revert optimistic state on failure
-                    isLiked = oldIsLiked;
-                    if (isLiked) {
-                        localStorage.setItem(storageKey, 'true');
-                    } else {
-                        localStorage.removeItem(storageKey);
-                    }
-                    updateUI(currentCount);
-                }
-            }
-            isProcessing = false;
-        }
-
-        function updateUI(count) {
-            countSpan.textContent = `(${count})`;
-
-            if (isLiked) {
-                icon.textContent = '❤️';
-                btn.classList.add('liked');
-            } else {
-                icon.textContent = '🤍';
-                btn.classList.remove('liked');
-            }
-        }
-
-        function enableLocalFallback() {
-            btn.disabled = false;
-            let fallbackCount = isLiked ? 1 : 0;
-            updateUI(fallbackCount);
-        }
-
-        btn.addEventListener('click', toggleLike);
-
-        // Start Auth process
-        initAuth();
-    </script>
+  <footer>© <span id="year"></span> Emanuel Tuscher · The Last Consequence</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
