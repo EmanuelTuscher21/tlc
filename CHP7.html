@@ -1,435 +1,160 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>TLC - Chapter 7</title> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Google Fonts: Cinzel for headings, Inter for clean readability -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <title>Intruder | The Last Consequence</title>
 
-    <style>
-        body {
-            text-align: center;
-            color: #f2f2f2;
-            margin-top: 100px; 
-            margin-bottom: 100px;
-            padding-left: 20px;
-            padding-right: 20px;
-            overflow-x: hidden;
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-            /* Visual Identity: Dark charcoal background with atmospheric overlay and crimson accent hints */
-            background-image: linear-gradient(rgba(18, 18, 18, 0.85), rgba(18, 18, 18, 0.85)), url('C7.webp');
-            background-repeat: no-repeat;
-            background-position: center center;
-            background-size: cover;
-            background-attachment: fixed;
-            background-color: #121212;
-
-            /* Typography: Clean readable body font */
-            font-family: 'Inter', sans-serif;
-        }
-
-        .content-wrapper {
-            max-width: 800px;
-            margin: 0 auto;
-            animation: fadeIn 1.2s ease-out forwards;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-15px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Distinctive Headings using Cinzel */
-        h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 46px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-            color: #ffffff;
-            text-shadow: 0 0 15px rgba(0, 0, 0, 0.9), 0 0 10px rgba(139, 0, 0, 0.3);
-        }
-
-        h2 {
-            font-family: 'Cinzel', serif;
-            font-size: 24px;
-            letter-spacing: 1.5px;
-            color: #d1d1d1;
-            margin-bottom: 50px;
-            text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
-        }
-
-        /* Typography & Spacing: Improved line-height and generous paragraph margins */
-        p {
-            font-size: 19px;
-            line-height: 1.9;
-            letter-spacing: 0.5px;
-            color: #e0e0e0;
-            margin-bottom: 35px;
-            text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
-            text-align: left;
-        }
-
-        /* Heart Button Container & Styling */
-        .heart-container {
-            margin-top: 50px;
-            margin-bottom: 30px;
-        }
-
-        .heart-btn {
-            background: rgba(20, 20, 20, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.3);
-            border-radius: 50px;
-            padding: 12px 28px;
-            font-size: 18px;
-            cursor: pointer;
-            color: #ffffff;
-            font-family: 'Cinzel', serif;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            box-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
-            transition: all 0.3s ease;
-            user-select: none;
-            min-width: 170px;
-        }
-
-        .heart-btn:disabled {
-            opacity: 0.7;
-            cursor: wait;
-        }
-
-        .heart-icon {
-            font-size: 24px;
-            display: inline-block;
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .like-count {
-            font-size: 18px;
-            font-weight: 600;
-            color: #d1d1d1;
-            margin-left: 2px;
-        }
-
-        .heart-btn:hover:not(:disabled) {
-            transform: scale(1.06);
-            border-color: #8b0000;
-            background: rgba(139, 0, 0, 0.15);
-            box-shadow: 0 0 15px rgba(139, 0, 0, 0.4);
-        }
-
-        .heart-btn.liked {
-            border-color: #ff4d4d;
-            background: rgba(255, 77, 77, 0.2);
-            box-shadow: 0 0 18px rgba(255, 77, 77, 0.5);
-        }
-
-        .heart-btn.liked .heart-icon {
-            transform: scale(1.2);
-        }
-
-        .heart-btn:active:not(:disabled) .heart-icon {
-            transform: scale(1.4);
-        }
-
-        /* Navigation Styling with Crimson Accents */
-        .navigation {
-            margin-top: 40px;
-        }
-
-        .nav-btn {
-            display: inline-block;
-            font-family: 'Cinzel', serif;
-            font-size: 18px;
-            letter-spacing: 1.5px;
-            color: #ffffff;
-            text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            background: rgba(20, 20, 20, 0.6);
-            padding: 12px 28px;
-            border-radius: 4px;
-            text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
-            margin-bottom: 16px;
-            min-width: 240px;
-            transition: all 0.3s ease;
-        }
-
-        .nav-btn:hover {
-            color: #ffffff;
-            border-color: #8b0000;
-            background: rgba(139, 0, 0, 0.2);
-            transform: scale(1.05);
-            box-shadow: 0 0 15px rgba(139, 0, 0, 0.4);
-        }
-
-        .next-btn {
-            background-color: rgba(255, 255, 255, 0.08);
-        }
-
-        @media (max-width: 768px) {
-            body { margin-top: 50px; background-attachment: scroll; }
-            h1 { font-size: 30px; }
-            h2 { font-size: 18px; margin-bottom: 30px; }
-            p { font-size: 16px; line-height: 1.7; margin-bottom: 24px; }
-            .nav-btn { font-size: 16px; padding: 10px 20px; min-width: 200px; }
-        }
-    </style>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      position: relative;
+      margin: 0;
+      min-height: 100vh;
+      color: #f4efff;
+      font-family: Inter, sans-serif;
+      background-color: #090711;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(rgba(7, 6, 13, 0.52), rgba(7, 6, 13, 0.68)),
+        url("C7.png") center center / cover no-repeat;
+      transform: scale(1.02);
+      pointer-events: none;
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at center, transparent 52%, rgba(5, 4, 10, 0.72) 100%),
+        linear-gradient(to bottom, rgba(5, 4, 10, 0.65), transparent 14%, transparent 86%, rgba(5, 4, 10, 0.78));
+      pointer-events: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    .topbar {
+      width: min(1100px, calc(100% - 40px));
+      margin: auto;
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand { font-family: Cinzel, serif; font-size: 15px; font-weight: 600; letter-spacing: 2px; }
+    .brand span { color: #b58aff; }
+    .home-link { color: #b9afc9; font-size: 12px; letter-spacing: 1px; }
+    .home-link:hover { color: #e5c58b; }
+    main { width: min(850px, calc(100% - 36px)); margin: auto; padding: 55px 0 90px; }
+    .chapter-header { text-align: center; margin-bottom: 48px; }
+    .eyebrow { color: #e5c58b; font-size: 11px; font-weight: 700; letter-spacing: 5px; text-transform: uppercase; }
+    h1 {
+      font-family: Cinzel, Georgia, serif;
+      font-size: clamp(38px, 7vw, 64px);
+      font-weight: 600;
+      letter-spacing: 3px;
+      margin: 18px 0 12px;
+    }
+    .subtitle { color: #b9afc9; font-size: 14px; letter-spacing: 2px; }
+    .divider { width: 90px; height: 2px; margin: 25px auto 0; background: linear-gradient(90deg, transparent, #b58aff, transparent); }
+    .chapter-content {
+      position: relative;
+      padding: clamp(24px, 5vw, 52px);
+      border: 1px solid rgba(196, 166, 255, 0.24);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(12, 10, 22, 0.68) 0%, rgba(10, 8, 19, 0.76) 50%, rgba(12, 10, 22, 0.72) 100%);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), inset 0 0 45px rgba(181, 138, 255, 0.08);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .chapter-content p {
+      color: #f0eaf8;
+      font-size: 16px;
+      line-height: 2;
+      margin: 0 0 30px;
+      text-align: left;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+    .chapter-content p:last-child { margin-bottom: 0; }
+    .chapter-content p::first-letter { font-family: Cinzel, Georgia, serif; }
+    .navigation { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 40px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 13px 23px;
+      border: 1px solid rgba(181, 138, 255, 0.55);
+      border-radius: 7px;
+      background: rgba(112, 69, 166, 0.18);
+      color: #f4efff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .2s ease;
+    }
+    .btn:hover { background: rgba(145, 99, 205, 0.34); border-color: #b58aff; transform: translateY(-2px); }
+    .btn.primary { color: #17101f; background: linear-gradient(135deg, #d5b5ff, #a879e9); border-color: transparent; }
+    .btn.primary:hover { background: linear-gradient(135deg, #e5d2ff, #bd98f4); }
+    footer { text-align: center; padding: 25px; color: #d0c4df; font-size: 12px; border-top: 1px solid rgba(190, 157, 255, 0.12); }
+    @media (max-width: 900px) {
+      body::before { background-position: center top; background-size: cover; }
+      main { width: min(850px, calc(100% - 28px)); }
+      .chapter-content { border-radius: 14px; }
+    }
+    @media (max-width: 600px) {
+      main { padding-top: 35px; }
+      .chapter-content p { font-size: 15px; line-height: 1.9; margin-bottom: 24px; }
+      .topbar { width: calc(100% - 30px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
 </head>
-
 <body>
+  <header class="topbar">
+    <a class="brand" href="index.html">THE LAST <span>CONSEQUENCE</span></a>
+    <a class="home-link" href="index.html">← BACK TO HOME</a>
+  </header>
 
-    <div class="content-wrapper">
+  <main>
+    <section class="chapter-header">
+      <div class="eyebrow">The Last Consequence</div>
+      <h1>Intruder</h1>
+      <div class="subtitle">CHAPTER 7</div>
+      <div class="divider"></div>
+    </section>
 
-        <h1>The Last Consequence: Birth of the Dark Spiral</h1>
-        <h2>Chapter 7: Intruder</h2>
+    <article class="chapter-content">
+      <p>This time I didn’t die, I was plummeting down the rocky mountain feeling a cold breeze around my body because of the immense speed. I saw death flashing before my eyes; James had caught right in time. He stopped, dropped me harshly to the rocky ground and took a step back. I groaned in pain but carefully stood up and faced to James. He looked unimpressed and had his arms crossed. My heart was beating in a quick tempo making me constantly breath in and out. While swaying around I asked James: What was that for, was that the test?’’.  Silence struck for a few seconds then he responded in a disappointed tone: You failed, come and get going already!’’.  Failed? I said in shock, James turned around and began walking towards the top again. I was pissed off, I had to do these long walks through the arctic every day for months and now this, I couldn’t get a break. I had to accept it once again, I followed all the way to the top. James asked me like before if I was ready, I nodded and he pushed me off. While we were hiking, I had already thought of an idea, I leaned myself forward till I got close to the mountain ridges. I threw my hand on one of the ledges trying to grip onto it, I kept slipping and then I cut myself because one of the ledges was built spiky enough to penetrate my skin. Despite the many attempts I had give up and let be caught by James again. Once more he said, we hiked uphill repeatedly. I tried many methods to hold onto the ledges. The only thing that almost worked was the rock method; I grabbed a rock while hiking uphill and pressed towards the ledges slowing myself down. That one time I was falling down the mountain, I had used that method and it worked, I slid down slowing down every second till I got point where I couldn’t hold myself steady and I just jumped backwards. It was low enough to just land and not get hurt. I was ready and rolled to safely land on the ground, I was nervous had I done it, I felt so relieved, but I shouldn’t have. He got up slowly once again and asked if I had done it. He didn’t and kept on asking getting louder and louder every time. In a disappointed he just: You failed once again!’’. I burst out of anger and stormed towards him. I punched him in the chest several times and he stood quiet. Because he didn’t even flinch or show any movement at all. I attempted to punch him full force punch right into his face. He caught my arm, broke and relocated my arm in just a split of a second. I screamed in agony, I didn’t bleed or have severe wounds, only a severe pain and suffer for a short amount of time.</p>
 
-        <p>
-            This time I didn’t die. I was plummeting down the rocky mountain, feeling a cold breeze around my body because of the immense speed. I saw death flashing before my eyes, until James caught me right in time. He stopped, dropped me harshly to the rocky ground, and took a step back. I groaned in pain, carefully stood up, and faced him. He looked unimpressed and had his arms crossed. My heart was beating at a rapid tempo, making me constantly breathe in and out.
-        </p>
+      <p>Once again, we hiked up the steep mountain reaching the top for the 21st time. Thanks to the endless endurance training in the cold wilderness, I had enough to do it once again. I jumped falling like always with immense speed, closed my eyes and gathered as many extra particles as possible, positioning all around my entire body. I forced the extra particles against me, slowly stopping me from falling the steep mountain. Speeds slowed down from 100 miles per hour to 90, 80 and 70 in a few seconds. The ground wasn’t far away anymore therefore I increased the pressure of the particles, pushing them even harder against me. 60, 50 and 40, it still wasn’t enough and I was only seconds from hitting the ground which would have result my death. I gave it all, even though the particles were dealing more and more damage to my body. 30, 20 and 10, it was almost enough but I was losing control, my eyes started blinking frequently. Thankfully I had one last idea, I stretched my arms back and struck them forward in a quick motion which produced a wave that saved me in time. I was stuck in air with one touching the ground and the rest of my body was just flipped upside down, like if was doing a handstand with just a few fingers. I slowly leaned the particles backwards to straighten my entire body. Finally, my feet touched the ground and my body instantly leaned forward, almost letting falling to the ground. I in and exhaled out of exhaustion, I leaned back again. The sun sunk behind the snowy mountains, I smiled and stretched out my arms widely full of pride. Success was mine, no doubt I had failed and I looked around, James was already gone. My smile faded and I knew what I had to do. After I had finally found the base, I went down the elevator, the wide iron doors opened and I saw James sipping a cup of coffee, smiling at me arrogantly. He instantly said as he saw me: Took you long enough, Buddy!’’. I angrily responded with: FUCK OFF!’’. Right as I walked past him, he didn’t even react and he continued sipping his damn espresso. Now I just needed to get some things done like injections. The first one was to heal my pain and wounds as fast as possible; another one was to endure the quick and drastic change. I’m a metahuman, a person which possesses a singular ability like no other human because of that I can endure way more than the average human but I still need this injection to get the fastest progress done, I needed to become a being that could save this universe. After the injections, I changed my clothes, ate nutritious food and got an enjoyable Book from the library in the base. I jumped in my bed, pulled my blanket up and read a few chapters till I fell quietly asleep.</p>
 
-        <p>
-            While swaying around, I asked James, "What was that for? Was that the test?" Silence struck for a few seconds before he responded in a disappointed tone, "You failed. Come on, get going already!"
-        </p>
+      <p>Few hours had gone by since I had fallen asleep, by then James also was preparing to go to sleep. Before he did, he made himself a cheesy toast, cut in two but then stood still as he something move from far away. He grabbed the knife, flipped it and slowly approached it. The moment he saw a person holding a gun, he instantly threw knife, hitting the strangers head. Instantly he looked at the corpse of the stranger, seeing the symbol of the Loop Society. He knew them, he knew they were here to capture me and then do whatever they wanted with me. As he was about to grab the knife again, another member of the loop society shot him and hit James’s hand. James ignored the pain, stood up, sprinted to the stranger, dodging his bullets</p>
+    </article>
 
-        <p>
-            "Failed?" I said in shock. James turned around and began walking toward the top again. I was pissed off—I had to do these long walks through the arctic every day for months, and now this. I couldn’t get a break. Accepting it once again, I followed him all the way to the top. James asked me like before if I was ready; I nodded, and he pushed me off.
-        </p>
+    <nav class="navigation" aria-label="Chapter navigation">
+      <a class="btn" href="CHP6.html">← Previous Chapter</a>
+      <a class="btn primary" href="index.html">Homepage</a>
+      <a class="btn" href="CHP8.html">Next Chapter →</a>
+    </nav>
+  </main>
 
-        <p>
-            While we were hiking, I had already thought of an idea. I leaned forward until I got close to the mountain ridges and threw my hand onto one of the ledges, trying to grip it. I kept slipping, and then I cut myself because one of the ledges was jagged enough to pierce my skin. Despite the many attempts, I had to give up and let myself be caught by James again.
-        </p>
-
-        <p>
-            "Once more," he said. We hiked uphill repeatedly. I tried many methods to hold onto the ledges. The only thing that almost worked was the rock method: I grabbed a rock while hiking uphill and pressed it toward the ledges, slowing myself down. That one time while falling down the mountain, I used that method and it worked—I slid down, slowing down every second until I got to a point where I couldn’t hold myself steady and simply jumped backward. It was low enough to land safely without getting hurt.
-        </p>
-
-        <p>
-            I rolled to safely land on the ground, nervous about whether I had done it, feeling relieved—though I shouldn’t have. He got up slowly once again and asked if I had done it. He kept on asking, getting louder and louder every time. In disappointment, he simply said, "You failed once again!"
-        </p>
-
-        <p>
-            I burst out in anger and stormed toward him. I punched him in the chest several times, and he stood quietly, not even flinching or showing any movement at all. I attempted to throw a full-force punch right into his face. He caught my arm, broke it, and relocated it in a split second. I screamed in agony—I didn’t bleed or suffer severe wounds, only intense pain for a short amount of time.
-        </p>
-
-        <p>
-            Once again, we hiked up the steep mountain, reaching the top for the 21st time. Thanks to the endless endurance training in the cold wilderness, I had enough left in me to do it once again. I jumped, falling like always at immense speed, closed my eyes, and gathered as many extra particles as possible, positioning them all around my entire body. I forced the extra particles against me, slowly stopping myself from falling down the steep mountain.
-        </p>
-
-        <p>
-            Speeds slowed from 100 miles per hour to 90, 80, and 70 in a few seconds. The ground wasn’t far away anymore, so I increased the pressure of the particles, pushing them even harder against me. 60, 50, and 40—it still wasn’t enough, and I was only seconds from hitting the ground, which would have resulted in my death. I gave it everything I had, even though the particles were dealing more and more damage to my body. 30, 20, and 10—it was almost enough, but I was losing control, my eyes blinking rapidly. Thankfully, I had one last idea. I stretched my arms back and struck them forward in a quick motion, producing a wave that saved me just in time.
-        </p>
-
-        <p>
-            I was stuck in mid-air with one hand touching the ground and the rest of my body flipped upside down, like I was doing a handstand on just a few fingers. I slowly leaned the particles backward to straighten my entire body. Finally, my feet touched the ground, and my body instantly leaned forward, nearly falling over. I inhaled and exhaled out of sheer exhaustion, leaning back again. As the sun sank behind the snowy mountains, I smiled and stretched out my arms wide, full of pride. Success was mine. I looked around—James was already gone. My smile faded, and I knew what I had to do.
-        </p>
-
-        <p>
-            After I finally found the base, I rode down the elevator. The wide iron doors opened, and I saw James sipping a cup of coffee, smiling at me arrogantly. As soon as he saw me, he said, "Took you long enough, buddy!"
-        </p>
-
-        <p>
-            I angrily responded, "FUCK OFF!" as I walked right past him. He didn’t even react and continued sipping his damn espresso.
-        </p>
-
-        <p>
-            Now I just needed to get some things done, like injections. The first one was to heal my pain and wounds as fast as possible; the other was to help endure the quick and drastic changes. I’m a metahuman—a person who possesses a singular ability like no other human—and because of that, I can endure way more than the average person, yet I still needed these injections to progress as fast as possible. I needed to become a being capable of saving this universe. After the injections, I changed my clothes, ate nutritious food, and grabbed an enjoyable book from the library in the base. I jumped into bed, pulled my blanket up, and read a few chapters until I quietly fell asleep.
-        </p>
-
-        <p>
-            A few hours went by after I had fallen asleep, and by then James was also preparing to turn in. Before he did, he made himself a cheesy toast and cut it in two, then froze as he saw something move in the distance. He grabbed the knife, flipped it, and slowly approached. The moment he saw a person holding a gun, he instantly threw the knife, hitting the stranger in the head. He looked at the corpse and recognized the symbol of the Loop Society. He knew them—he knew they were here to capture me and do whatever they wanted with me.
-        </p>
-
-        <p>
-            As he reached to retrieve the knife, another member of the Loop Society shot him, hitting James’s hand. James ignored the pain, stood up, sprinted to the stranger while dodging bullets, and forcefully smashed him against the nearby wall. He picked up the gun with his other hand and shot the intruder in the head to make sure he was dead. Looking back, he saw more of them enter the room. James aimed, fired, hit two members, and hid behind a wall to reload. For some reason, the gun chamber had no bullets left, and three members remained alive—so he had to improvise.
-        </p>
-
-        <p>
-            He dropped the gun, ripped a piece of his shirt, and wrapped it around his arm. Searching for the nearest electricity source, he spotted an outlet low on the opposite wall. He punched the outlet to extract electricity, sprinted toward the intruders with enough energy to slam one to the ground, and used the second one as a shield—letting him take the shot meant for James from the third member. Pushing the corpse forward, he sprinted behind the last intruder so fast it looked like he teleported, put him in a headlock, and broke his neck.
-        </p>
-
-        <p>
-            Now he just had to get to the security room and lock the doors. He entered his weapon room first, put on his suit, and took an AR-15 and a silenced pistol. Heading toward the security room, he eliminated every intruder in his path. After taking down seven more members, he entered the room, checked the security cameras, and saw even more of them.
-        </p>
-
-        <p>
-            Meanwhile, while James had been defending the base, an intruder woke me up by forcefully pushing me off the bed, pointing a gun straight at my head. "Experiment Approx Zero, Elias Crowe," he told me. "You will follow my lead, and if you disobey me even once, I will not kill you—but this bullet will make you feel unimaginable pain!"
-        </p>
-
-        <p>
-            My heart raced and fear struck me completely. I followed every step he took, refusing to make any wrong move that could cause a worse fate. He brought me outside, walking toward a snowmobile. It was freezing cold, and I had no time to change clothes or bring anything with me. As I looked down, I saw blue ice—and I had an idea. As the stranger stepped onto it, he lost his balance slightly. This was my chance. I pushed him, and he fell to the icy ground. I grabbed the gun, pointed it at him, and pulled the trigger—but it was empty.
-        </p>
-
-        <p>
-            He stood up and threw me to the ground. "I knew you would act like this," he said angrily. "I am not a fool!" He punched me several times. I slowly closed my eyes, attempting to activate my ability—and then he just stopped. I could only open one eye, and when I did, I saw a large bullet had pierced straight through his head. With his last strength, he whispered, "I didn’t analyze this situation quite enough... didn’t I?" He smiled at me, and his dead corpse collapsed on top of me.
-        </p>
-
-        <p>
-            I couldn’t move or react. I just lay there on the snowy ground, hoping for the best. Was there a reason or a coincidence? Do coincidences even exist, or was it all supposed to happen? I never knew…
-        </p>
-
-        <!-- Interactive Heart Button -->
-        <div class="heart-container">
-            <button class="heart-btn" id="likeBtn" disabled>
-                <span class="heart-icon" id="heartIcon">🤍</span> 
-                <span>Like</span>
-                <span class="like-count" id="likeCount">(0)</span>
-            </button>
-        </div>
-
-        <!-- Navigation Section -->
-        <div class="navigation">
-            <a href="CHP8.html" class="nav-btn next-btn">Read Chapter 8 &#8594;</a>
-            <br>
-            <a href="CHP6.html" class="nav-btn">&#8592; Previous Chapter</a>
-            <br>
-            <a href="index.html" class="nav-btn">Back to Homepage</a>
-        </div>
-
-    </div>
-
-    <!-- Firebase Like System Script -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        const defaultConfig = {
-            apiKey: "AIzaSyDemoKeyFallbackOnly12345",
-            authDomain: "tlc-story.firebaseapp.com",
-            projectId: "tlc-story",
-            storageBucket: "tlc-story.appspot.com",
-            messagingSenderId: "123456789",
-            appId: "1:123456789:web:abcdef123456"
-        };
-
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : defaultConfig;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'tlc-story-app';
-
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
-
-        const chapterId = 'chapter_7';
-        const storageKey = `tlc_${chapterId}_liked`;
-
-        const btn = document.getElementById('likeBtn');
-        const icon = document.getElementById('heartIcon');
-        const countSpan = document.getElementById('likeCount');
-
-        let isLiked = localStorage.getItem(storageKey) === 'true';
-        let currentUserId = null;
-        let isProcessing = false;
-
-        updateUI(0);
-
-        async function initAuth() {
-            try {
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-            } catch (err) {
-                console.warn('Auth error, falling back to local toggle mode:', err);
-                enableLocalFallback();
-            }
-        }
-
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                currentUserId = user.uid;
-                btn.disabled = false;
-                listenToLikes();
-            }
-        });
-
-        function listenToLikes() {
-            const likesCollectionRef = collection(db, 'artifacts', appId, 'public', 'data', `${chapterId}_likes`);
-
-            onSnapshot(likesCollectionRef, (snapshot) => {
-                const totalLikes = snapshot.size;
-                
-                if (currentUserId) {
-                    const userDocExists = snapshot.docs.some(doc => doc.id === currentUserId);
-                    if (userDocExists) {
-                        isLiked = true;
-                        localStorage.setItem(storageKey, 'true');
-                    }
-                }
-                
-                updateUI(totalLikes);
-            }, (error) => {
-                console.error("Error fetching likes:", error);
-                enableLocalFallback();
-            });
-        }
-
-        async function toggleLike() {
-            if (isProcessing) return;
-            isProcessing = true;
-
-            const oldIsLiked = isLiked;
-            isLiked = !isLiked;
-
-            if (isLiked) {
-                localStorage.setItem(storageKey, 'true');
-            } else {
-                localStorage.removeItem(storageKey);
-            }
-
-            let currentCount = parseInt(countSpan.textContent.replace(/\D/g, '')) || 0;
-            let optimisticCount = isLiked ? currentCount + 1 : Math.max(0, currentCount - 1);
-            updateUI(optimisticCount);
-
-            if (currentUserId && db) {
-                const userLikeDoc = doc(db, 'artifacts', appId, 'public', 'data', `${chapterId}_likes`, currentUserId);
-                try {
-                    if (isLiked) {
-                        await setDoc(userLikeDoc, { likedAt: new Date().toISOString() });
-                    } else {
-                        await deleteDoc(userLikeDoc);
-                    }
-                } catch (err) {
-                    console.error("Failed to update database like state:", err);
-                    isLiked = oldIsLiked;
-                    if (isLiked) {
-                        localStorage.setItem(storageKey, 'true');
-                    } else {
-                        localStorage.removeItem(storageKey);
-                    }
-                    updateUI(currentCount);
-                }
-            }
-            isProcessing = false;
-        }
-
-        function updateUI(count) {
-            countSpan.textContent = `(${count})`;
-
-            if (isLiked) {
-                icon.textContent = '❤️';
-                btn.classList.add('liked');
-            } else {
-                icon.textContent = '🤍';
-                btn.classList.remove('liked');
-            }
-        }
-
-        function enableLocalFallback() {
-            btn.disabled = false;
-            let fallbackCount = isLiked ? 1 : 0;
-            updateUI(fallbackCount);
-        }
-
-        btn.addEventListener('click', toggleLike);
-
-        initAuth();
-    </script>
+  <footer>© <span id="year"></span> Emanuel Tuscher · The Last Consequence</footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 </body>
 </html>
