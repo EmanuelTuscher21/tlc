@@ -1,249 +1,498 @@
-<!doctype html>
-<html>
+
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <title> TLC - About Me </title> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090711">
+  <title>About & Contact | The Last Consequence</title>
 
-    <style>
-        body {
-            text-align: center;
-            color: #f2f2f2;
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-            margin-top: 80px; 
-            margin-bottom: 80px;
-            padding-left: 20px;
-            padding-right: 20px;
-            
-            overflow-x: hidden;
+  <style>
+    :root {
+      --bg: #090711;
+      --panel: rgba(20,16,32,.88);
+      --line: rgba(190,157,255,.2);
+      --text: #f4efff;
+      --muted: #b9afc9;
+      --purple: #b58aff;
+      --gold: #e5c58b;
+    }
 
-            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('BG.png');
-            background-repeat: no-repeat;
-            background-position: center center;
-            background-size: cover;
-            background-attachment: fixed;
-            background-color: #121212;
+    * { box-sizing: border-box; }
 
-            font-family: 'Inter', sans-serif;
-        }
+    html { scroll-behavior: smooth; }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-15px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      background:
+        linear-gradient(rgba(7,6,13,.78),rgba(7,6,13,.96)),
+        url("BG.png") center / cover fixed,
+        #090711;
+    }
 
-        .content-wrapper {
-            max-width: 800px;
-            margin: 0 auto;
-            animation: fadeIn 1.2s ease-out forwards;
-        }
+    a { color: inherit; }
 
-        h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 52px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 10px;
-            text-shadow: 0 0 15px rgba(0, 0, 0, 0.9), 0 0 10px rgba(255, 255, 255, 0.2);
-        }
+    .topbar {
+      width: min(1120px,calc(100% - 40px));
+      margin: auto;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
 
-        h2 {
-            font-family: 'Cinzel', serif;
-            font-size: 30px;
-            letter-spacing: 1.5px;
-            color: #d1d1d1;
-            margin-bottom: 40px;
-            text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
-        }
+    .brand {
+      font: 600 16px Cinzel,serif;
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
 
-        .profile-img {
-            max-width: 100%;
-            height: auto;
-            width: 350px;
-            border-radius: 8px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
-            margin-bottom: 30px;
-        }
+    .brand span { color: var(--purple); }
 
-        /* Bio Description Text */
-        .bio-text {
-            font-size: 18px;
-            line-height: 1.6;
-            color: #e0e0e0;
-            max-width: 650px;
-            margin: 0 auto 35px auto;
-            text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
-        }
+    .home-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
 
-        /* Section Spacing */
-        .section-spacer {
-            margin-top: 50px;
-        }
+    .home-link:hover { color: var(--gold); }
 
-        /* Contact Action Buttons Container */
-        .action-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
-        }
+    main {
+      width: min(1000px,calc(100% - 40px));
+      margin: auto;
+      padding: 46px 0 80px;
+    }
 
-        .action-btn {
-            font-family: 'Cinzel', serif;
-            font-size: 16px;
-            letter-spacing: 1px;
-            color: #ffffff;
-            background-color: rgba(0, 0, 0, 0.5);
-            border: 1px solid #ffffff;
-            padding: 12px 24px;
-            border-radius: 4px;
-            cursor: pointer;
-            text-decoration: none;
-            text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
-            transition: all 0.3s ease;
-            display: inline-block;
-        }
+    .hero {
+      text-align: center;
+      padding: 28px 0 56px;
+    }
 
-        .action-btn:hover {
-            background-color: rgba(255, 255, 255, 0.2);
-            transform: scale(1.05);
-            box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
-        }
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: 11px;
+      font-weight: 700;
+    }
 
-        .navigation {
-            margin-top: 60px;
-        }
+    h1,h2,h3 {
+      font-family: Cinzel,Georgia,serif;
+      font-weight: 600;
+    }
 
-        .nav-btn {
-            display: inline-block;
-            font-family: 'Cinzel', serif;
-            font-size: 18px;
-            letter-spacing: 1.5px;
-            color: #ffffff;
-            text-decoration: none;
-            border: 1px solid #ffffff;
-            padding: 12px 28px;
-            border-radius: 4px;
-            text-shadow: 0 0 8px rgba(0, 0, 0, 0.9);
-            margin-bottom: 16px;
-            min-width: 240px;
-            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-        }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(42px,7vw,72px);
+      letter-spacing: 2px;
+    }
 
-        .nav-btn:hover {
-            transform: scale(1.08);
-            box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
-        }
+    .subtitle {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.8;
+      max-width: 650px;
+      margin: auto;
+    }
 
-        @media (max-width: 768px) {
-            body {
-                margin-top: 40px;
-                background-attachment: scroll;
-            }
+    .rule {
+      width: 76px;
+      height: 2px;
+      margin: 26px auto 0;
+      background: linear-gradient(90deg,transparent,var(--purple),transparent);
+    }
 
-            h1 { font-size: 36px; }
-            h2 { font-size: 22px; }
-            .profile-img { width: 80%; }
-            .bio-text { font-size: 16px; }
+    .profile {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 34px;
+      align-items: center;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(135deg,rgba(32,24,48,.9),rgba(13,11,21,.9));
+      box-shadow: 0 24px 70px rgba(0,0,0,.28);
+    }
 
-            .action-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
+    .profile img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid rgba(229,197,139,.32);
+    }
 
-            .action-btn {
-                width: 80%;
-            }
-        }
-    </style>
+    .profile h2 {
+      font-size: 30px;
+      margin: 14px 0;
+    }
+
+    .profile p,.project p {
+      color: var(--muted);
+      line-height: 1.85;
+      margin: 0;
+    }
+
+    .section-heading { margin: 62px 0 20px; }
+
+    .section-heading h2 {
+      font-size: 27px;
+      margin: 8px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2,minmax(0,1fr));
+      gap: 18px;
+    }
+
+    .project {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--panel);
+      transition: .25s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      border-color: rgba(181,138,255,.55);
+      box-shadow: 0 18px 45px rgba(0,0,0,.25);
+    }
+
+    .project img {
+      display: block;
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      background: #171222;
+    }
+
+    .project-content { padding: 23px; }
+
+    .project h3 {
+      font-size: 21px;
+      margin: 0 0 10px;
+    }
+
+    .project p { font-size: 14px; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 43px;
+      padding: 11px 17px;
+      border-radius: 7px;
+      border: 1px solid rgba(181,138,255,.55);
+      background: rgba(112,69,166,.18);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .btn:hover {
+      background: rgba(145,99,205,.34);
+      border-color: var(--purple);
+      transform: translateY(-2px);
+    }
+
+    .btn.primary {
+      color: #17101f;
+      background: linear-gradient(135deg,#d5b5ff,#a879e9);
+      border-color: transparent;
+    }
+
+    .btn.primary:hover {
+      background: linear-gradient(135deg,#e5d2ff,#bd98f4);
+    }
+
+    .contact-panel {
+      margin-top: 60px;
+      padding: 34px;
+      text-align: center;
+      border-radius: 16px;
+      border: 1px solid rgba(229,197,139,.25);
+      background:
+        radial-gradient(ellipse at top,rgba(128,82,173,.22),transparent 70%),
+        rgba(15,12,23,.9);
+    }
+
+    .contact-panel h2 {
+      margin: 8px 0 12px;
+      font-size: 29px;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 560px;
+      margin: auto;
+    }
+
+    footer {
+      padding: 26px 20px 34px;
+      text-align: center;
+      color: #827990;
+      font-size: 12px;
+      border-top: 1px solid rgba(190,157,255,.12);
+    }
+
+    footer a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--gold); }
+
+    @media (max-width:700px) {
+      body { background-attachment: scroll; }
+      main { padding-top: 28px; }
+
+      .profile {
+        grid-template-columns: 1fr;
+        padding: 18px;
+        gap: 22px;
+      }
+
+      .profile img {
+        max-width: 310px;
+        margin: auto;
+        aspect-ratio: 16 / 10;
+      }
+
+      .profile h2 { font-size: 25px; }
+      .grid { grid-template-columns: 1fr; }
+      .project img { height: 190px; }
+      .contact-panel { padding: 26px 18px; }
+      .topbar { width: calc(100% - 32px); }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-    <div class="content-wrapper">
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      THE LAST <span>CONSEQUENCE</span>
+    </a>
+    <a class="home-link" href="index.html">← BACK TO HOME</a>
+  </header>
 
-        <h1> About me </h1>
-        <h2> Emanuel Tuscher </h2>
+  <main>
 
-        <!-- First Bio Paragraph -->
-        <p class="bio-text">
-            Hi, I'm Emanuel and I'm 16 years old. I have made this website just out of fun. I do various of things. I hope you enjoy my work and if any errors on the websites are found then immediately contact me. You can either contact me per direct message or per Discord Server, Links are down here ↓.
+    <section class="hero">
+      <div class="eyebrow">The creator behind the worlds</div>
+      <h1>About Me</h1>
+      <p class="subtitle">
+        A little about who I am, what I create, and the projects I'm working on.
+      </p>
+      <div class="rule"></div>
+    </section>
+
+    <section class="profile">
+      <img src="Con2.jpeg" alt="Emanuel's Minecraft character">
+
+      <div>
+        <div class="eyebrow">The person behind the projects</div>
+        <h2>Emanuel Tuscher</h2>
+
+        <p>
+          Hi, I'm Emanuel. I created this website for fun and as a place to
+          share the things I make. I enjoy working on creative projects,
+          experimenting with ideas, and building things that others can
+          explore. If you notice a problem on the website or want to get
+          in touch, you can reach me through the links below.
         </p>
 
-        <!-- Interactive Discord Contact Buttons -->
-        <div class="action-buttons">
-            <button class="action-btn" id="copyBtn" onclick="copyUsername()">Copy Discord Username</button>
-            <a href="https://discord.gg/D53wFKcVV5" target="_blank" class="action-btn">Discord Server</a>
+        <div class="actions">
+          <button class="btn primary" id="copyBtn" type="button">
+            Copy Discord username
+          </button>
+
+          <a class="btn"
+             href="https://discord.gg/D53wFKcVV5"
+             target="_blank"
+             rel="noopener noreferrer">
+            Join Discord
+          </a>
         </div>
+      </div>
+    </section>
 
-        <!-- Second Section: YouTube -->
-        <div class="section-spacer">
-            <img src="Con2.jpeg" alt="YouTube Channel" class="profile-img">
+    <section>
+      <div class="section-heading">
+        <div class="eyebrow">What I'm working on</div>
+        <h2>My Projects</h2>
+        <p>Different interests, one place. Take a look at what I'm creating.</p>
+      </div>
 
-            <p class="bio-text">
-                I also have a youtube channel which hasn't gotten any videos though they're still in production.
+      <div class="grid">
+
+        <article class="project">
+          <img src="Con2.jpeg" alt="YouTube channel artwork">
+
+          <div class="project-content">
+            <h3>YouTube</h3>
+            <p>
+              I also have a YouTube channel. Videos are still in production,
+              so there's more to come.
             </p>
 
-            <div class="action-buttons">
-                <a href="https://www.youtube.com/@ResourceCraft" target="_blank" class="action-btn">YouTube Channel</a>
+            <div class="actions">
+              <a class="btn primary"
+                 href="https://www.youtube.com/@ResourceCraft"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Visit channel ↗
+              </a>
             </div>
-        </div>
+          </div>
+        </article>
 
-        <!-- Third Section: Resource Packs & CurseForge -->
-        <div class="section-spacer">
-            <img src="Con3.png" alt="Minecraft Resourcepacks" class="profile-img">
+        <article class="project">
+          <img src="Con3.png" alt="Minecraft resource pack artwork">
 
-            <p class="bio-text">
-                I also make ressourcepacks like Heavenly which changes the the widget, panorama and the Minecraft font to look better. Another Ressourcepack I made is New Random Paintings which replaces every Minecraft Painting with newer or funnier ones. I publish every ressourcepack on curseforge. You can download the newest Minecraft version (26.2) of Heavenly or check out the curseforge profile right under here ↓.
+          <div class="project-content">
+            <h3>Minecraft Resource Packs</h3>
+            <p>
+              I create Minecraft resource packs, including
+              <strong>Heavenly</strong>, which refreshes the widgets,
+              panorama, and font, and <strong>New Random Paintings</strong>,
+              which gives the in-game paintings a new look.
             </p>
 
-            <div class="action-buttons">
-                <a href="Heavenly (26.2).zip" download class="action-btn">Download Heavenly (26.2).zip</a>
-                <a href="https://www.curseforge.com/members/vexnix/projects" target="_blank" class="action-btn">CurseForge Profile</a>
+            <div class="actions">
+              <a class="btn primary"
+                 href="Heavenly%20(26.2).zip"
+                 download>
+                Download Heavenly
+              </a>
+
+              <a class="btn"
+                 href="https://www.curseforge.com/members/vexnix/projects"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                CurseForge ↗
+              </a>
             </div>
-        </div>
+          </div>
+        </article>
 
-        <!-- Fourth Section: Book Project -->
-        <div class="section-spacer">
-            <img src="TH.png" alt="The Last Consequence" class="profile-img">
+        <article class="project" style="grid-column:1/-1;">
+          <img src="TH.png"
+               alt="The Last Consequence title artwork"
+               style="height:260px;object-position:center;">
 
-            <p class="bio-text">
-                Last of all, I'm writing a Novel which is called ,,The Last Consequence'' at this moment it only has 2 chapters but i'm planning to do 15 Chapters. The Novel is about a quiet kid discovering that he has immense powers which may someday save the world. If you want to read the Novel then check out this website it has every chapter listed . You can read it online for free.
+          <div class="project-content">
+            <div class="eyebrow">A dark fantasy story</div>
+            <h3>The Last Consequence</h3>
+
+            <p>
+              I'm writing a novel about a quiet kid who discovers immense
+              powers that may one day save the world. The story explores
+              how an ordinary person can become something extraordinary —
+              a hero, or perhaps a villain. You can read the chapters
+              online for free.
             </p>
-        </div>
 
-        <!-- Homepage Navigation -->
-        <div class="navigation">
-            <a href="index.html" class="nav-btn">Tlc Website</a>
-        </div>
+            <div class="actions">
+              <a class="btn primary" href="index.html">
+                Explore the story ↗
+              </a>
+            </div>
+          </div>
+        </article>
 
+      </div>
+    </section>
+
+    <section class="contact-panel">
+      <div class="eyebrow">Have a question or spotted an issue?</div>
+      <h2>Let's Connect</h2>
+
+      <p>
+        For website feedback, questions, or just to say hello,
+        join the Discord community. I'd be glad to hear from you.
+      </p>
+
+      <div class="actions" style="justify-content:center;">
+        <a class="btn primary"
+           href="https://discord.gg/D53wFKcVV5"
+           target="_blank"
+           rel="noopener noreferrer">
+          Open Discord ↗
+        </a>
+
+        <a class="btn" href="index.html">
+          Back to homepage
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div>
+      © <span id="year"></span> Emanuel Tuscher ·
+      <a href="index.html">The Last Consequence</a>
     </div>
+  </footer>
 
-    <script>
-        function copyUsername() {
-            navigator.clipboard.writeText('knockedguy').then(() => {
-                const btn = document.getElementById('copyBtn');
-                btn.textContent = 'Copied "knockedguy"!';
-                btn.style.borderColor = '#4CAF50';
-                
-                setTimeout(() => {
-                    btn.textContent = 'Copy Discord Username';
-                    btn.style.borderColor = '#ffffff';
-                }, 2500);
-            });
-        }
-    </script>
+  <script>
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+    const copyBtn = document.getElementById('copyBtn');
+
+    copyBtn.addEventListener('click', async () => {
+      const username = 'knockedguy';
+
+      try {
+        await navigator.clipboard.writeText(username);
+        copyBtn.textContent = 'Copied: ' + username;
+      } catch (error) {
+        copyBtn.textContent = 'Username: ' + username;
+      }
+
+      window.setTimeout(() => {
+        copyBtn.textContent = 'Copy Discord username';
+      }, 2500);
+    });
+  </script>
 
 </body>
 </html>
